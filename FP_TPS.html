@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proporsi Kepanitiaan FDKBD ITS 2025</title>
+<meta name="claude:search" content="Website interaktif tentang proporsi mahasiswa FDKBD ITS angkatan 2025 yang mengikuti lebih dari lima kepanitiaan. Berisi grafik per departemen, pencarian, confidence interval, dan metode stratified random sampling.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff4f4;--card:#fff;--ink:#2b0b10;--mute:#6f4a50;--line:#f3caca;--blue:#c90b0f;--sky:#e68383;--sun:#2f68b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#220609;--card:#350d12;--ink:#fff0f0;--mute:#dcb4b8;--line:#6a2a31;--blue:#ff6b6b;--sky:#b9474f;--sun:#8db8f5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#220609;--card:#350d12;--ink:#fff0f0;--mute:#dcb4b8;--line:#6a2a31;--blue:#ff6b6b;--sky:#b9474f;--sun:#8db8f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Poppins,system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 5%;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:12}
+nav a{color:var(--ink);text-decoration:none;font-size:14px}nav a:hover{color:var(--blue);text-decoration:underline}
+input{margin-left:auto;padding:9px 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font:inherit;min-width:220px}
+main{max-width:980px;margin:auto;padding:0 20px}section{padding:40px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px}h2{margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.waffle i{aspect-ratio:1;border-radius:50%;background:var(--line)}.waffle i.on{background:var(--blue)}.waffle i.half{background:var(--sky)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+button{font:inherit;padding:7px 16px;border-radius:20px;border:1px solid var(--blue);background:none;color:var(--ink);cursor:pointer;margin:0 6px 12px 0}button[aria-pressed=true]{background:var(--blue);color:var(--card)}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;cursor:pointer;width:100%;border:0;border-radius:8px;padding:4px;text-align:left}
+.track{background:var(--line);border-radius:6px;height:20px;overflow:hidden}.bar{display:block;height:100%;background:var(--blue);transition:width .4s}.row.sel{outline:2px solid var(--sun)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.ci{position:relative;height:18px;background:var(--line);border-radius:9px;margin:30px 0 8px}.ci span{transform-origin:left;position:absolute;left:30.1%;width:42.2%;height:100%;background:var(--sky);border-radius:9px}.ci b{position:absolute;left:51.2%;top:-6px;width:4px;height:30px;background:var(--blue)}
+.mute{color:var(--mute)}:focus-visible{outline:3px solid var(--sun)}[hidden]{display:none!important}
+@media(max-width:650px){.hero{grid-template-columns:1fr}input{margin:0;width:100%}.row{grid-template-columns:105px 1fr 55px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+h1,h2{font-weight:800}h1{text-transform:uppercase;font-size:clamp(24px,4vw,38px)}
+h2{color:#fff;background:linear-gradient(90deg,#e68f8f,#cf0a0a 55%,#4b0508);padding:10px 36px 10px 18px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);font-size:20px}
+nav{border-bottom:3px solid #4b0508}section{border-bottom:1px solid #7a2b33}
+#hasil,#metode,#batas .isi,#grafik .scroll{border:2px dashed var(--ink);border-radius:18px;padding:18px}
+#hasil h2,#metode h2{margin-top:0}#hasil,#metode{margin:28px 0}
+th{background:#cf0a0a;color:#fff}.bar{background:linear-gradient(90deg,#e68f8f,#cf0a0a,#4b0508);transform-origin:left}
+.row:hover .bar{filter:brightness(1.25)}.row:hover{transform:translateX(6px)}.row{transition:transform .2s}
+.root{width:110px;height:110px;margin:0 auto;border-radius:50%;background:#4b0508;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;border:3px solid #e68383}
+.root+#map{border-top:3px solid var(--sky);margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:14px}
+.node{width:280px;max-width:100%;text-align:center;cursor:pointer}.stage{position:relative;height:160px}
+.circle,.people{position:absolute;inset:0;transition:opacity .3s,transform .4s}
+.circle{width:156px;height:156px;margin:auto;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e6676a,#cf0a0a 45%,#4b0508);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;border:4px dashed #ffd0d0}
+.people{display:flex;justify-content:center;align-items:center;gap:4px;opacity:0;transform:scale(.6)}.people svg{width:52px;height:120px}
+.node:hover .circle,.node:focus .circle{opacity:0;transform:scale(1.2) rotate(20deg)}.node:hover .people,.node:focus .people{opacity:1;transform:none}
+.rumus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;text-align:center}.rumus>div{display:flex;flex-direction:column;min-width:0}
+.rumus h3{margin:0 0 10px;font-size:15px;color:#fff;padding:7px 24px;background:linear-gradient(90deg,#e68f8f,#cf0a0a);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.f{flex:1;border:1.5px dashed var(--ink);border-radius:14px;padding:12px;overflow-x:auto;font-size:18px}.f math{margin:8px 0}
+.hsl{align-self:center;background:#e68383;color:#2b0b10;border:1.5px solid #4b0508;border-radius:8px;padding:8px 22px;font-weight:800;margin:10px 0}
+</style>
+</head>
+<body>
+<nav aria-label="Navigasi utama">
+<a href="#beranda">Beranda</a><a href="#peta">Pemetaan</a><a href="#grafik">Grafik</a><a href="#hasil">Hasil</a><a href="#metode">Metode</a><a href="#batas">Keterbatasan</a>
+<input id="q" type="search" placeholder="Cari departemen atau topik" aria-label="Cari departemen atau topik">
+</nav>
+<main>
+<p id="none" hidden>Tidak ada hasil. Coba kata lain, misalnya “DKV”, “varians”, atau “bias”.</p>
+<section id="beranda" class="hero" data-k="beranda proporsi estimasi">
+<div><h1>Sekitar 51 dari 100 mahasiswa ikut lebih dari lima kepanitiaan</h1>
+<p>Estimasi pra-survei untuk mahasiswa FDKBD ITS angkatan 2025: 51,2% (minimal enam kepanitiaan), dengan metode stratifikasi menurut departemen.</p>
+<p class="mute">Populasi 723 mahasiswa, 5 strata, 29 responden pra-survei.</p></div>
+<div class="waffle" id="waffle" role="img" aria-label="51,2 persen"></div>
+</section>
+<section id="peta" data-k="pemetaan sampling sampel terpilih nomor acak rentang strata">
+<h2>Pemetaan sampling</h2>
+<p>Arahkan kursor atau sentuh bulatan untuk melihat nomor sampel terpilih. Klik kanan bulatan untuk simulasi acak ulang (tanpa pengembalian). Di HP, pakai tombol Acak.</p>
+<button id="reset">Kembalikan sampel Bab 5</button><p id="status" class="mute" aria-live="polite">Menampilkan sampel Bab 5.</p>
+<div class="root">FDKBD<small>N = 723</small></div>
+<div id="map"></div>
+</section>
+<section id="grafik" data-k="grafik statistik proporsi departemen strata">
+<h2>Perbandingan antardepartemen</h2>
+<div id="tabs">
+<button data-m="p" aria-pressed="true">Proporsi &gt;5</button><button data-m="N" aria-pressed="false">Populasi</button><button data-m="n" aria-pressed="false">Responden</button><button data-m="x" aria-pressed="false">Rata-rata kepanitiaan</button><button data-m="v" aria-pressed="false">Varians kepanitiaan</button>
+</div>
+<div id="bars"></div>
+<p class="box" id="detail" aria-live="polite">Klik salah satu departemen untuk melihat rinciannya.</p>
+<div class="scroll"><table><thead><tr><th>Departemen</th><th>Nₕ</th><th>nₕ</th><th>aₕ</th><th>p̂ₕ</th><th>Wₕ</th><th>Alokasi</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section id="hasil" data-k="hasil estimasi confidence interval selang kepercayaan varians batas kesalahan ukuran sampel">
+<h2>Hasil estimasi</h2>
+<div class="rumus">
+<div><h3>Rumus dasar</h3><div class="f"><math display="block"><msub><mi>p</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>a</mi><mi>h</mi></msub><msub><mi>n</mi><mi>h</mi></msub></mfrac></math><math display="block"><msub><mi>q</mi><mi>h</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>h</mi></msub></math><math display="block"><msub><mi>W</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac></math></div></div>
+<div><h3>Estimasi proporsi</h3><div class="f"><math display="block"><msub><mover><mi>P</mi><mo>^</mo></mover><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msub><mi>N</mi><mi>h</mi></msub><msub><mover><mi>p</mi><mo>^</mo></mover><mi>h</mi></msub></mrow><mi>N</mi></mfrac></math><math display="block"><mo>=</mo><mfrac><mn>370,052</mn><mn>723</mn></mfrac></math></div><p class="hsl">P̂st = 0,512</p></div>
+<div><h3>Varians estimasi proporsi</h3><div class="f"><math display="block"><mover><mi>V</mi><mo>^</mo></mover><mo>(</mo><msub><mi>P</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>N</mi><mn>2</mn></msup></mfrac><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msubsup><mi>N</mi><mi>h</mi><mn>2</mn></msubsup><mrow><mo>(</mo><mfrac><mrow><msub><mi>N</mi><mi>h</mi></msub><mo>−</mo><msub><mi>n</mi><mi>h</mi></msub></mrow><msub><mi>N</mi><mi>h</mi></msub></mfrac><mo>)</mo></mrow><mfrac><mrow><msub><mover><mi>p</mi><mo>^</mo></mover><mi>h</mi></msub><msub><mover><mi>q</mi><mo>^</mo></mover><mi>h</mi></msub></mrow><mrow><msub><mi>n</mi><mi>h</mi></msub><mo>−</mo><mn>1</mn></mrow></mfrac></math><math display="block"><mo>=</mo><mfrac><mn>6072,097</mn><msup><mn>723</mn><mn>2</mn></msup></mfrac></math></div><p class="hsl">V̂(Pst) = 0,012</p></div>
+<div><h3>Batas kesalahan</h3><div class="f"><math display="block"><mi>B</mi><mo>=</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><msqrt><mrow><mover><mi>V</mi><mo>^</mo></mover><mo>(</mo><msub><mi>P</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>)</mo></mrow></msqrt></math><math display="block"><mo>=</mo><mn>1,96</mn><mo>×</mo><msqrt><mn>0,012</mn></msqrt></math></div><p class="hsl">B = 0,211</p></div>
+</div>
+<p>CI 95% = P̂st ± B = 0,512 ± 0,211</p>
+<div class="ci" role="img" aria-label="Interval 30,1 sampai 72,3 persen"><span></span><b></b></div>
+<p><b>30,1% sampai 72,3%</b> <span class="mute">(skala 0–100%). Intervalnya lebar, jadi estimasi belum presisi.</span></p>
+</section>
+<section id="metode" data-k="metode stratified random sampling alokasi proporsional ukuran sampel prosedur pengacakan">
+<h2>Metode sampling</h2>
+<ol><li>Bagi populasi menjadi lima strata menurut departemen.</li><li>Beri nomor unik pada setiap mahasiswa di tiap strata.</li><li>Hitung ukuran sampel: n = 17,45, dibulatkan 18.</li><li>Alokasikan secara proporsional (nₕ = n × Wₕ). Setelah pembulatan, totalnya 19.</li><li>Pilih sampel secara acak tanpa pengembalian di tiap strata.</li></ol>
+</section>
+<section id="batas" data-k="keterbatasan bias nonresponse biaya">
+<h2>Keterbatasan dan evaluasi</h2>
+<div class="isi"><p><b>Bias pengukuran.</b> Istilah “kepanitiaan” bisa dipahami berbeda oleh responden.</p>
+<p><b>Nonresponse dan seleksi.</b> Partisipasi bersifat sukarela dan keacakan pemilihan belum dapat dipastikan.</p>
+<p><b>Biaya.</b> Biaya langsung Rp0 karena memakai Google Forms.</p></div>
+</section>
+<p class="mute">Final Project Teknik Pengambilan Sampel, Departemen Statistika Bisnis ITS, 2026.</p>
+</main>
+<script>
+const D=[["Desain Interior",106,6,5,7.83,3],["DKV (Desain Komunikasi Visual)",150,11,6,7.18,4],["Desain Produk",108,3,2,10,3],["Manajemen Bisnis",187,4,2,4.75,5],["Studi Pembangunan",172,5,1,3.2,4]].map(([d,N,n,a,x,al],i)=>({d,N,n,a,x,al,v:[4.5667,23.1636,19,8.9167,2.7][i],p:a/n,W:N/723}));
+const $=s=>document.querySelector(s),f=(v,k)=>v.toFixed(k).replace('.',',');
+let m='p',sel='';
+for(let i=0;i<100;i++)$('#waffle').innerHTML+=`<i class="${i<51?'on':i==51?'half':''}"></i>`;
+function draw(){
+const q=$('#q').value.trim().toLowerCase();
+const hit=D.filter(r=>r.d.toLowerCase().includes(q));
+const dept=q&&hit.length>0;
+const list=dept?hit:D;
+const max=m=='p'?1:Math.max(...D.map(r=>r[m]));
+$('#bars').innerHTML=list.map(r=>`<button class="row ${sel==r.d?'sel':''}" data-d="${r.d}"><span>${r.d.split(' (')[0]}</span><span class="track"><span class="bar" style="width:${r[m]/max*100}%"></span></span><span>${m=='p'?f(r.p*100,1)+'%':m=='x'?f(r.x,2):m=='v'?f(r.v,4):r[m]}</span></button>`).join('');
+$('#tb').innerHTML=list.map(r=>`<tr><td>${r.d.split(' (')[0]}</td><td>${r.N}</td><td>${r.n}</td><td>${r.a}</td><td>${f(r.p,3)}</td><td>${f(r.W,3)}</td><td>${r.al}</td></tr>`).join('');
+let shown=0;
+document.querySelectorAll('section').forEach(s=>{const ok=!q||(dept?(s.id=='grafik'||s.id=='peta'):(s.dataset.k+' '+s.textContent).toLowerCase().includes(q));s.hidden=!ok;shown+=ok});
+$('#none').hidden=shown>0;
+}
+$('#q').addEventListener('input',()=>{draw();if($('#q').value)scrollTo(0,0)});
+$('#tabs').onclick=e=>{if(!e.target.dataset.m)return;m=e.target.dataset.m;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b==e.target));draw()};
+$('#bars').onclick=e=>{const b=e.target.closest('.row');if(!b)return;const r=D.find(r=>r.d==b.dataset.d);sel=r.d;$('#detail').textContent=`${r.d}: ${r.a} dari ${r.n} responden ikut lebih dari lima kepanitiaan (${f(r.p*100,1)}%). Populasi ${r.N}, alokasi sampel ${r.al}. Rata-rata ${f(r.x,2)} kepanitiaan, varians ${f(r.v,4)}.`;draw()};
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{$('#q').value='';draw()});
+$('#map').innerHTML=[['Desain Produk','000–107',['062','080','033']],['Desain Interior','000–105',['073','009','076']],['DKV','000–149',['126','116','085','079']],['Manajemen Bisnis','000–186',['036','112','131','065','076']],['Studi Pembangunan','000–171',['011','111','054','018']]].map(([d,r,s])=>`<div class="node" tabindex="0" aria-label="${d}, rentang ${r}, sampel ${s.join(', ')}"><div class="stage"><div class="circle"><span>Rentang</span><span>${r}</span></div><div class="people">${s.map((n,i)=>`<svg viewBox="0 0 52 120" fill="${['#e06a6f','#cf0a0a','#7d1218'][i%3]}"><circle cx="26" cy="15" r="13"/><path d="M12 31h28q9 0 10 10l2 33q-5 5-9 0l-3-27v66q-6 7-12 0V78h-4v35q-6 7-12 0V47L9 74q-4 5-9 0l2-33q1-10 10-10z"/><text x="26" y="59" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${n}</text></svg>`).join('')}</div></div><b>${d}</b></div>`).join('');
+const nodes=[...document.querySelectorAll('.node')];
+const asli=nodes.map(n=>[...n.querySelectorAll('text')].map(t=>t.textContent));
+function acak(node){
+const t=node.querySelectorAll('text'),N=+node.querySelector('.circle span:last-child').textContent.split('–')[1]+1,pick=new Set();
+while(pick.size<t.length)pick.add(String(Math.floor(Math.random()*N)).padStart(3,'0'));
+const hasil=[...pick];t.forEach((e,i)=>e.textContent=hasil[i]);
+const nama=node.querySelector('b').textContent;
+node.setAttribute('aria-label',`${nama}, simulasi acak: ${hasil.join(', ')}`);
+$('#status').textContent=`Simulasi acak ${nama}: ${hasil.join(', ')} (bukan sampel resmi Bab 5).`;
+node.focus();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)node.querySelectorAll('svg').forEach((s,i)=>s.animate([{transform:'translateY(-18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:i*90,fill:'backwards'}));
+}
+nodes.forEach(n=>{
+n.addEventListener('contextmenu',e=>{e.preventDefault();acak(n)});
+const b=document.createElement('button');b.textContent='Acak';b.style.marginTop='6px';b.onclick=()=>acak(n);
+n.append(document.createElement('br'),b);
+});
+$('#reset').onclick=()=>{nodes.forEach((n,i)=>{n.querySelectorAll('text').forEach((e,j)=>e.textContent=asli[i][j]);n.setAttribute('aria-label',`${n.querySelector('b').textContent}, sampel ${asli[i].join(', ')}`)});$('#status').textContent='Menampilkan sampel Bab 5.'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(el,frames,delay=0){if(!calm)el.animate(frames,{duration:700,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}
+const grow=[{transform:'scaleX(0)'},{transform:'scaleX(1)'}];
+$('#bars').addEventListener('pointerenter',()=>document.querySelectorAll('.bar').forEach((b,i)=>play(b,grow,i*90)));
+$('#bars').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(r&&!r.contains(e.relatedTarget))play(r.querySelector('.bar'),grow)});
+$('#waffle').addEventListener('pointerenter',()=>[...$('#waffle').children].forEach((d,i)=>play(d,[{transform:'scale(0)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],i*8)));
+$('.ci').addEventListener('pointerenter',()=>{play($('.ci span'),grow);play($('.ci b'),[{left:'0%'},{left:'51.2%'}])});
+draw();
+</script>
+</body>
+</html>
